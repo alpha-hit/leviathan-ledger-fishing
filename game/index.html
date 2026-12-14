@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVIATHAN LEDGER — 240 Fish · 12 Waters · 12 Boss Hunts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">⚓ LEVIATHAN LEDGER <span>240 fish · 12 waters · 12 boss hunts</span></div>
+    <div class="pill" id="hud-coins">🪙 0</div>
+    <div class="pill" id="hud-gems">💎 0</div>
+    <div class="pill" id="hud-level">⭐ Lv 1</div>
+    <div class="pill" id="hud-album">📖 Album 0/240</div>
+    <div class="pill" id="hud-bosses">🐉 Bosses 0/12</div>
+    <div class="pill" id="hud-day">☀️ Day 1 · 3:00</div>
+    <div class="pill" id="hud-weather">🌤️ Sunny</div>
+    <div class="pill" id="hud-combo">🔥 Combo ×1.0</div>
+    <button class="pill btn" id="btn-sound" title="Sound on/off">🔊</button>
+    <button class="pill btn" id="btn-pause" title="Pause">⏸️</button>
+  </header>
+
+  <main id="layout">
+    <aside id="left">
+      <section class="panel">
+        <h2>🗺️ 12 WATERS <span id="waters-count"></span></h2>
+        <div id="waters"></div>
+      </section>
+      <section class="panel">
+        <h2>📖 ALBUM <span id="album-count"></span></h2>
+        <div id="album"></div>
+        <div id="album-legend">
+          <i class="dot r0"></i>Common <i class="dot r1"></i>Uncommon <i class="dot r2"></i>Rare
+          <i class="dot r3"></i>Epic <i class="dot r4"></i>Leviathan
+        </div>
+        <div id="album-tip">Hover a cell to inspect a species. Deep casts meet rarer fish — the abyss hides each water's leviathan.</div>
+      </section>
+    </aside>
+
+    <section id="stage">
+      <canvas id="sea" width="660" height="512"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="hint">HOLD the big button (or SPACE) to charge your cast — release in the gold zone for the ABYSS!</div>
+      <div id="meter-wrap">
+        <div id="meter-label">CAST POWER</div>
+        <div id="meter"><div id="meter-zone"></div><div id="meter-fill"></div><div id="meter-mark"></div></div>
+        <div id="meter-zones"><span>SHALLOW</span><span>DEEP</span><span>ABYSS 🐉</span></div>
+      </div>
+      <div id="controls">
+        <button id="btn-action">🎣 HOLD TO CAST</button>
+        <div id="bucket">🪣 Bucket <b id="bucket-n">0</b> fish · <b id="bucket-v">0</b>🪙
+          <button id="btn-sell">SELL ALL</button></div>
+      </div>
+    </section>
+
+    <aside id="right">
+      <section class="panel">
+        <h2>📜 QUEST BOARD</h2>
+        <div id="quests"></div>
+      </section>
+      <section class="panel">
+        <h2>🛠️ HARBOR UPGRADES</h2>
+        <div id="upgrades"></div>
+      </section>
+      <section class="panel">
+        <h2>🧑‍🤝‍🧑 CREW &amp; BAIT</h2>
+        <div id="crew"></div>
+        <div id="baits"></div>
+      </section>
+      <section class="panel">
+        <h2>🐉 LEVIATHAN BOARD</h2>
+        <div id="bosses"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="ledger" class="hidden">
+    <div id="ledger-card">
+      <h1>🧾 DAY LEDGER</h1>
+      <div id="ledger-body"></div>
+      <button id="btn-next-day">☀️ START NEXT DAY</button>
+    </div>
+  </div>
+  <div id="toast" class="hidden"></div>
+  <div id="autotest" class="hidden"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
